@@ -38,18 +38,30 @@ body.page-discover {
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-wrap: wrap;                /* lets the title drop to its own row */
+    position: relative;             /* lets the logo be pinned to the top-left corner */
     overflow: hidden;               /* contains the floated logo and links */
     background-color: #000e36;
-    padding: 10px 16px;
+    padding: 10px 16px 22px 16px;   /* extra bottom space so the bar extends past the buttons */
     margin: -16px -16px 20px -16px; /* cancels the body padding so the bar touches the edges */
 }
 
-/* Small logo floated to the top left of the header */
+/* Page title sits on its own row above the nav buttons */
+.header h1 {
+    order: -1;
+    flex-basis: 100%;
+    padding: 15px 120px;            /* side room so the title never runs under the logo */
+    box-sizing: border-box;
+}
+
+/* Small logo pinned to the top-left corner of the page */
 .header-logo {
-    float: left;
-    width: 55px;
+    position: absolute;
+    top: 10px;
+    left: 16px;
+    width: 90px;
     height: auto;
-    max-width: 55px;
+    max-width: 90px;
     margin: 0 12px 0 0;
 }
 
@@ -69,6 +81,7 @@ body.page-discover {
 .nav-link:link,
 .nav-link:visited {
     color: #fdfcfc;
+    text-decoration: none;          /* overrides the underline from a:link */
 }
 
 /* Mouse hover effect */
@@ -121,6 +134,11 @@ h2 {
     font-family: Georgia, "Times New Roman", serif;
     font-size: 28px;
     color: #ffffff;
+}
+
+/* Center the section headings on the main page */
+body.page-main .content h2 {
+    text-align: center;
 }
 
 /* Same font, size, and color for every paragraph on the site.
@@ -289,6 +307,17 @@ legend {
     h1 {
         font-size: 28px;
         padding: 15px;
+    }
+
+    /* Leave room on the sides so the title does not run under the corner logo */
+    .header h1 {
+        padding: 15px 70px;
+    }
+
+    /* Smaller corner logo on phones so it does not crowd the title */
+    .header-logo {
+        width: 55px;
+        max-width: 55px;
     }
 
     /* Stack the navigation links instead of floating them */

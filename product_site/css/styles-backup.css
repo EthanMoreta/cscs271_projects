@@ -1,0 +1,335 @@
+/*
+  Name: Ethan Moreta
+  Description: Single external stylesheet shared by every MultiWatch page
+  (mainpage.html, dashboard.html, discover.html).
+
+  *** Looked up how to get some of these styling to work on imgages and things like that in order for them to look good ***
+  *** Also looked up a cool way to add coloring and styling to my forms ***
+*/
+
+/* ===================== GENERAL PAGE ===================== */
+
+body {
+    font-family: Arial, Verdana, sans-serif;
+    margin: 0;
+    padding: 16px;
+    background-color: #f1f1f1;
+    color: #333344;
+}
+
+/* Dark blue background shared by every page */
+body.page-main {
+    background-color: #001a66;
+}
+
+body.page-dashboard {
+    background-color: #001a66;
+}
+
+body.page-discover {
+    background-color: #001a66;
+}
+
+
+/* ===================== HEADER ===================== */
+
+/* Header bar at the top of every page */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;                /* lets the title drop to its own row */
+    position: relative;             /* lets the logo be pinned to the top-left corner */
+    overflow: hidden;               /* contains the floated logo and links */
+    background-color: #000e36;
+    padding: 10px 16px;
+    margin: -16px -16px 20px -16px; /* cancels the body padding so the bar touches the edges */
+}
+
+/* Page title sits on its own row above the nav buttons */
+.header h1 {
+    order: -1;
+    flex-basis: 100%;
+}
+
+/* Small logo pinned to the top-left corner of the page */
+.header-logo {
+    position: absolute;
+    top: 10px;
+    left: 16px;
+    width: 55px;
+    height: auto;
+    max-width: 55px;
+    margin: 0 12px 0 0;
+}
+
+/* Navy tabs for the page links */
+.nav-link {
+    float: left;
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 17px;
+    font-weight: bold;
+    background-color: #13245e;      /* a bit lighter than the header so the tabs stand out */
+    padding: 10px 18px;
+    margin: 8px 6px 0 0;
+    text-decoration: none;
+}
+
+/* Keep navigation link colors separate from the site's general link styles */
+.nav-link:link,
+.nav-link:visited {
+    color: #fdfcfc;
+    text-decoration: none;          /* overrides the underline from a:link */
+}
+
+/* Mouse hover effect */
+.nav-link:hover {
+    background-color: #001a66;
+}
+
+/* On click effect */
+.nav-link:active {
+    color: #000e36;
+}
+
+/* The tab you are currently on (last so hover does not override it) */
+.nav-link.active,
+.nav-link.active:link,
+.nav-link.active:visited {
+    background-color: #ffffff;
+    color: #0a0909;
+}
+
+
+/* ===================== MAIN CONTENT ===================== */
+
+/* Content box that holds everything below the header */
+.content {
+    float: left;
+    width: 80%;
+    margin-left: 10%;               /* centers the box: (100% - 80%) / 2 */
+    background-color: #000e36;      /* solid background so text and images stand out */
+    padding: 20px 30px;
+    box-sizing: border-box;         /* keeps padding inside the 80% width */
+}
+
+
+/* ===================== TEXT ===================== */
+
+/* h1 = main title of each page */
+h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 42px;
+    color: #ffffff;
+    background-color: #000e36;
+    text-align: center;
+    padding: 15px 70px;
+    margin: 0;
+}
+
+/* h2 = section headings */
+h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px;
+    color: #ffffff;
+}
+
+/* Center the section headings on the main page */
+body.page-main .content h2 {
+    text-align: center;
+}
+
+/* Same font, size, and color for every paragraph on the site.
+   Fallback fonts (Verdana, sans-serif) are included. */
+p {
+    font-family: Arial, Verdana, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #ffffff;
+}
+
+ul {
+    color: #ffffff;
+}
+
+ul li {
+    color: #ffffff;
+}
+
+
+/* ===================== LINKS ===================== */
+
+/* Unvisited link (light blue so it is readable on the dark background) */
+a:link {
+    color: #7fb3ff;
+    text-decoration: underline;
+}
+
+/* Visited link (different color so users can tell) */
+a:visited {
+    color: #c9a7ff;
+}
+
+
+/* ===================== IMAGES & MEDIA ===================== */
+
+/* Images shrink to fit the page but never grow past their original size */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* #logo - the logo image at the top of each page (unique per page) */
+#logo {
+    display: block;
+    margin: 0 auto 10px auto;
+}
+
+/* .banner - the wide product images, centered with space around them */
+.banner {
+    display: block;
+    margin: 20px auto;
+    border: 3px solid #2e2a7a;
+}
+
+/* Floating image helpers so text wraps around images */
+.img-left {
+    float: left;
+    margin: 0 15px 15px 0;
+}
+
+.img-right {
+    float: right;
+    margin: 0 0 15px 15px;
+}
+
+/* Keeps the video from running off small screens */
+iframe {
+    max-width: 100%;
+}
+
+hr {
+    border: 0;
+    border-top: 2px solid #231d89;
+    margin: 20px 0;
+}
+
+
+/* ===================== TABLE (dashboard) ===================== */
+
+.shows-table {
+    border-collapse: collapse;
+    width: 100%;
+    background-color: #ffffff;
+}
+
+.shows-table th,
+.shows-table td {
+    border: 1px solid #333344;
+    padding: 8px;
+    font-family: Arial, Verdana, sans-serif;
+    color: #333344;
+}
+
+.shows-table th {
+    background-color: #2e2a7a;
+    color: #ffffff;
+}
+
+
+/* ===================== FORMS (dashboard and discover) ===================== */
+
+form {
+    color: #ffffff;
+}
+
+.form {
+    color: #ffffff;
+}
+
+/* Light label text so it is readable on the dark background */
+label {
+    color: #ffffff;
+}
+
+fieldset {
+    border: 2px solid #2e2a7a;
+    margin-bottom: 15px;
+}
+
+legend {
+    color: #ffd166;
+    font-weight: bold;
+}
+
+
+/* White boxes for the dashboard tools */
+.tool-box {
+    background-color: #ffffff;
+    padding: 16px;
+    margin: 10px 0 24px 0;
+    max-width: 520px;
+}
+
+/* Dark labels so they are readable on the white boxes */
+.tool-box label {
+    color: #333344;
+}
+
+/* Feedback messages set by JavaScript.
+   min-height saves space so the page does not jump when text appears. */
+#title-message,
+#form-message,
+#filter-message {
+    min-height: 1.6em;
+    margin: 6px 0;
+}
+
+.hint-message {
+    color: #ffd166;
+}
+
+.error-message {
+    color: #ff9a9a;
+}
+
+.success-message {
+    color: #8ff0a4;
+}
+
+
+/* ===================== RESPONSIVE (600px and below) ===================== */
+
+@media only screen and (max-width: 600px) {
+
+    h1 {
+        font-size: 28px;
+        padding: 15px;
+    }
+
+    /* Leave room on the sides so the title does not run under the corner logo */
+    .header h1 {
+        padding: 15px 70px;
+    }
+
+    /* Stack the navigation links instead of floating them */
+    .nav-link {
+        float: none;
+        display: block;
+        text-align: left;
+        margin: 6px 0;
+    }
+
+    /* Content takes the full width with larger text */
+    .content {
+        width: 100%;
+        margin-left: 0;
+        font-size: 18px;
+    }
+
+    /* p and li set their own size, so raise them here too */
+    .content p,
+    .content li {
+        font-size: 18px;
+    }
+}
