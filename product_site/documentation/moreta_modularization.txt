@@ -37,3 +37,15 @@ of watched episodes and total episodes as parameters and return the percentage c
 see how much of a show they have finished.
 
 These functions would help make MultiWatch easier to use while keeping the JavaScript organized and reusable.
+
+### 4. Update: Functions after the dashboard redesign
+
+The redesigned dashboard reuses these functions across the four scripts instead of having separate tool boxes:
+
+- `calculateProgress(episodesWatched, totalEpisodes)` (watch-progress.js) is used for the progress bar on every show.
+- The episode check ended up as `getEpisodeValidationMessage(episodesWatched, totalEpisodes)`. It returns an error message instead of true or false, so the user sees what is wrong. The Add a Show form uses it.
+- `checkProgress()` was replaced by `showProgress(row)`, which updates the progress bar for one row of the table.
+- `getDecisionMessage()` (watch-decision.js) is now used by the "+1 episode" button and by the Add a Show form.
+- New helper functions: `isAlreadyTracked(showName)` checks whether a show is already in the table, `markNewEpisode(row)` and `removeShow(row)` handle the table buttons, `selectFilter(button)` picks a filter button, and `makeButton()` and `addShowRow()` build new table rows.
+- `resetProgress()` was not needed, because the form resets itself after a show is added.
+- New file save-shows.js: `saveShows()` stores the table in the browser's localStorage after every change (adding a show, +1 episode, or Remove), and `loadShows()` rebuilds the table from that saved list when the page opens. This way the user's shows and progress are still there after a refresh.

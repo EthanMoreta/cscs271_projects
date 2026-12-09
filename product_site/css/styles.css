@@ -136,8 +136,9 @@ h2 {
     color: #ffffff;
 }
 
-/* Center the section headings on the main page */
-body.page-main .content h2 {
+/* Center the section headings on the main and dashboard pages */
+body.page-main .content h2,
+body.page-dashboard .content h2 {
     text-align: center;
 }
 
@@ -282,7 +283,8 @@ legend {
    min-height saves space so the page does not jump when text appears. */
 #title-message,
 #form-message,
-#filter-message {
+#filter-message,
+#decision-message {
     min-height: 1.6em;
     margin: 6px 0;
 }
@@ -339,5 +341,270 @@ legend {
     .content p,
     .content li {
         font-size: 18px;
+    }
+}
+
+
+/* ===================== DASHBOARD ===================== */
+/* Matches the main page: dark navy boxes, white text, square navy buttons */
+
+/* Intro sentence under the header */
+.page-dashboard .lede {
+    text-align: center;
+    font-size: 18px;
+    margin: 0;
+}
+
+/* Service colors (quick links and the little tags in the table) */
+.s-netflix { background-color: #c9302a; }
+.s-hulu    { background-color: #23824a; }
+.s-disney  { background-color: #2f45d9; }
+.s-max     { background-color: #5b2fd0; }
+.s-prime   { background-color: #0f7fb8; }
+.s-apple   { background-color: #3a3a3f; }
+.s-youtube { background-color: #d11a1a; }
+
+/* Rows of quick-link buttons and filter buttons, centered */
+.launch,
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+/* Quick links to each streaming service */
+.launch a:link,
+.launch a:visited {
+    padding: 10px 18px;
+    font-family: Verdana, Arial, sans-serif;
+    font-weight: bold;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.launch a:hover {
+    filter: brightness(1.2);
+}
+
+/* Filter buttons look like the page tabs in the header */
+.filters button {
+    padding: 8px 16px;
+    border: 0;
+    background-color: #13245e;
+    color: #ffffff;
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.filters button:hover {
+    background-color: #001a66;
+}
+
+/* The selected filter is white, like the active tab */
+.filters button[aria-pressed="true"] {
+    background-color: #ffffff;
+    color: #0a0909;
+}
+
+/* Lets the table scroll sideways on small screens */
+.table-wrap {
+    overflow-x: auto;
+}
+
+.shows-table .title {
+    font-weight: bold;
+}
+
+/* Dark table on the dashboard so it blends with the navy content box */
+.page-dashboard .shows-table {
+    background-color: #001a66;
+}
+
+.page-dashboard .shows-table th,
+.page-dashboard .shows-table td {
+    border: 1px solid #2e2a7a;
+    padding: 12px;
+    color: #ffffff;
+    vertical-align: middle;
+}
+
+.page-dashboard .shows-table th {
+    background-color: #13245e;
+    text-align: left;
+}
+
+/* Light highlight on the row under the mouse */
+.page-dashboard .shows-table tbody tr:hover {
+    background-color: #13245e;
+}
+
+/* Colored service tag inside the table */
+.chip {
+    display: inline-block;
+    padding: 3px 10px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+/* Buttons inside each table row */
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 2px solid #2e2a7a;
+    background-color: #13245e;
+    color: #ffffff;
+    font-family: Arial, Verdana, sans-serif;
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn.sm {
+    padding: 6px 12px;
+    font-size: 14px;
+}
+
+.btn:hover {
+    background-color: #001a66;
+}
+
+/* Main action buttons are filled in */
+.btn.primary,
+.btn.primary:link,
+.btn.primary:visited {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: #0a0909;
+    text-decoration: none;
+}
+
+.btn.primary:hover {
+    background-color: #d9dcf2;
+}
+
+/* Progress bar under each show's progress text (watch-progress.js sets the width) */
+.progress-bar-wrap {
+    height: 8px;
+    min-width: 120px;
+    margin-top: 6px;
+    background-color: #2e2a7a;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0;
+    background-color: #7fb3ff;
+}
+
+/* Finished shows get a green bar */
+.completed .progress-bar {
+    background-color: #8ff0a4;
+}
+
+/* The +1 episode button turns off once a show is completed */
+.btn:disabled,
+.btn:disabled:hover {
+    opacity: 0.45;
+    background-color: #13245e;
+    cursor: not-allowed;
+}
+
+/* Message shown when the list is empty */
+.empty {
+    color: #b8c4ff;
+    padding: 16px;
+    margin: 0;
+}
+
+/* Add-a-show form: fields laid out in a grid */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.page-dashboard label {
+    display: block;
+    font-weight: bold;
+}
+
+.page-dashboard input,
+.page-dashboard select {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 6px;
+    padding: 8px 10px;
+    border: 2px solid #2e2a7a;
+    background-color: #000e36;
+    color: #ffffff;
+    font-family: Arial, Verdana, sans-serif;
+    font-size: 15px;
+    color-scheme: dark;             /* dark dropdown menu and number arrows */
+}
+
+.page-dashboard input::placeholder {
+    color: #8a96d6;
+}
+
+.page-dashboard fieldset {
+    padding: 16px;
+    background-color: #001a66;
+}
+
+/* White form title on the dashboard (other pages keep the yellow one) */
+.page-dashboard legend {
+    color: #ffffff;
+}
+
+/* Small gray-blue helper text */
+.hint {
+    color: #b8c4ff;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+/* Keyboard focus outline so you can see where you are when tabbing */
+.page-dashboard a:focus-visible,
+.page-dashboard button:focus-visible,
+.page-dashboard input:focus-visible,
+.page-dashboard select:focus-visible {
+    outline: 3px solid #ffd166;
+    outline-offset: 2px;
+}
+
+/* Phones: each table row becomes its own card */
+@media only screen and (max-width: 700px) {
+    .shows-table thead {
+        display: none;
+    }
+
+    .shows-table,
+    .shows-table tbody,
+    .shows-table tr,
+    .shows-table td {
+        display: block;
+    }
+
+    .shows-table td {
+        border: 0;
+    }
+
+    .shows-table tr {
+        border-bottom: 2px solid #2e2a7a;
+        padding: 6px 0;
     }
 }

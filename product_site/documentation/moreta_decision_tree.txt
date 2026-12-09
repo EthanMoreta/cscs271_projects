@@ -46,3 +46,16 @@ B. Flowchart
                                   progress      as completed)
                                   to next
                                   episode)
+
+
+
+C. How the Decision Tree Is Used on the Dashboard
+
+The decision tree runs from the buttons and the form on the Dashboard (watch-decision.js):
+
+- Decision Node 1 (Is the show already being tracked?): when a show is added with the Add a Show form, isAlreadyTracked() checks the table. If the show is not there yet, it is added. If it is already there, the form says so and does not add it again.
+- Decision Node 2 (Has the user marked a new episode as watched?): clicking "+1 episode" on a show answers yes.
+- Decision Node 3 (Are there more episodes available?): the script checks whether there will still be episodes left in the season. If yes, progress moves to the next episode. If no, the show is marked as completed, its progress bar turns green, and the "+1 episode" button is turned off.
+
+getDecisionMessage() creates the message that appears under the table after each decision.
+

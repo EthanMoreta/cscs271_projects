@@ -48,6 +48,14 @@ flowchart TD
 
 ---
 
+## 5. Update: How It Works Now
+
+After the dashboard redesign, the Watch Progress Tracker no longer has its own box. It is now part of the My Shows table:
+
+- The Add a Show form asks for the season, episodes watched, and episodes in the season. `getEpisodeValidationMessage()` checks those numbers before the show is added.
+- Every show in the table has a progress bar. `showProgress(row)` uses `calculateProgress()` to find the percentage and fills in the bar and the text, like "Season 3: 4 of 10 episodes (40%)".
+- Clicking "+1 episode" updates the count and redraws the bar. When every episode is watched, the show says "Completed" and the bar turns green.
+
 **Planned location:** Dashboard page  
 **Feature:** Watch Progress Tracker  
 **Main JavaScript concepts:** Variables, strings, numbers, arithmetic operators, input validation, and updating HTML elements.

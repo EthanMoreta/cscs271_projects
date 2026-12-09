@@ -3,15 +3,17 @@ Name: Ethan Moreta
 Date: November 16, 2026
 Description: Watch Progress Tracker for the MultiWatch dashboard.
 This script uses helper functions to validate episode counts and calculate progress.
-*/
+Each show in the table gets a progress bar showing what percent of the season is watched.
 
-// Run checkProgress when the button is clicked
-var checkButton = document.getElementById("check-progress");
-checkButton.onclick = checkProgress;
+Updated: the tracker now lives inside the table instead of its own box.
+  - getEpisodeValidationMessage() checks the episode counts in the Add a Show form (add-show-form.js)
+  - showProgress() replaces checkProgress() and fills in the progress bar for one table row
+*/
 
 // Checks whether the episode counts entered by the user are valid.
 // Parameters: episodesWatched and totalEpisodes - the episode counts entered by the user.
 // Returns an error message if the inputs are invalid, otherwise returns an empty string.
+
 function getEpisodeValidationMessage(episodesWatched, totalEpisodes) {
 
     // Make sure both fields have values
@@ -44,53 +46,29 @@ function calculateProgress(episodesWatched, totalEpisodes) {
     return Math.round(progress);
 }
 
-// Main function that checks the inputs and updates the progress tracker.
-function checkProgress() {
+// Updates the progress text and progress bar for one show in the table.
+// Parameter: row - the table row (<tr>) of the show.
+// The row stores its numbers in data-season, data-watched, and data-total.
+function showProgress(row) {
 
-    // Get the show name
-    var showName = document.getElementById("progress-show").value;
+    // Get the episode counts saved on the row
+    var season = row.dataset.season;
+    var episodesWatched = Number(row.dataset.watched);
+    var totalEpisodes = Number(row.dataset.total);
 
-    // Get the episode counts
-    var episodesWatchedInput = document.getElementById("episodes-watched").value;
-    var totalEpisodesInput = document.getElementById("total-episodes").value;
+    var progressText = row.querySelector(".progress-text");
+    var progressBar = row.querySelector(".progress-bar");
 
-    // Convert the episode counts into numbers
-    var episodesWatched = Number(episodesWatchedInput);
-    var totalEpisodes = Number(totalEpisodesInput);
-
-    var message = document.getElementById("progress-message");
-    var progressBarWrap = document.getElementById("progress-bar-wrap");
-    var progressBar = document.getElementById("progress-bar");
-
-    // Clear the last result before checking new input
-    message.style.color = "#8b1e1e";
-    progressBarWrap.style.display = "none";
-
-    // Show name has to be filled in
-    if (showName.trim() === "") {
-        message.textContent = "Please enter a show name.";
-        return;
-    }
-
-    // Check whether the episode counts are valid
-    var validationMessage = getEpisodeValidationMessage(
-        episodesWatchedInput,
-        totalEpisodesInput
-    );
-
-    if (validationMessage !== "") {
-        message.textContent = validationMessage;
-        return;
-    }
-
-    // Calculate the percentage of the show completed
+    // Calculate the percentage of the season completed
     var progress = calculateProgress(episodesWatched, totalEpisodes);
 
     // Display the progress result
-    message.style.color = "#333344";
-    message.textContent = showName + " is " + progress + "% complete (" + episodesWatched + " of " + totalEpisodes + " episodes).";
+    if (episodesWatched === totalEpisodes) {
+        progressText.textContent = "Season " + season + ": Completed (" + episodesWatched + " of " + totalEpisodes + " episodes)";
+    } else {
+        progressText.textContent = "Season " + season + ": " + episodesWatched + " of " + totalEpisodes + " episodes (" + progress + "%)";
+    }
 
     // Fill the bar to match the percentage
     progressBar.style.width = progress + "%";
-    progressBarWrap.style.display = "block";
 }

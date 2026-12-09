@@ -1,15 +1,20 @@
 <!DOCTYPE html>
-<!-- 
+<!--
   Name: Ethan Moreta
-  Date: 10/04/26
-  Description: Dashboard page for MultiWatch, where a user will eventually 
-  see all of their shows across different streaming services.
+  Description: MultiWatch dashboard. One watchlist across all streaming
+  services. Every show links straight to the service it is on.
+
+  JavaScript used on this page (loaded at the bottom):
+    - watch-progress.js  : progress bar for each show + episode count checks
+    - watch-decision.js  : +1 episode and Remove buttons (decision tree)
+    - show-filter.js     : filter buttons above the table
+    - add-show-form.js   : Add a Show form (focus, blur, and submit events)
+    - save-shows.js      : saves the show list so it is still there after a refresh
 -->
 <html lang="en">
- 
 <head>
     <meta charset="UTF-8">
-    <title>MultiWatch Personal Dashboard</title>
+    <title>MultiWatch - Your Dashboard</title>
     <!-- Link to the shared external stylesheet -->
     <link href="css/styles.css" type="text/css" rel="stylesheet">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,13 +24,11 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
     gtag('config', 'G-D4CML2E9E1');
     </script>
 </head>
- 
 <body class="page-dashboard">
- 
+
     <!-- Header stays at the top of every page -->
     <div class="header">
         <img class="header-logo" src="images/logo2.png" alt="MultiWatch logo">
@@ -34,177 +37,169 @@
         <a class="nav-link active" href="dashboard.html">Dashboard</a>
         <a class="nav-link" href="discover.html">Discover Page</a>
     </div>
- 
-    <img id="logo" src="images/brand_logo.png" alt="logo image" width="300">
- 
-    <!-- Intro paragraph explaining the purpose of this page -->
-    <p>
-        This is where you'll find every show you're currently tracking across all your streaming services, all in one place. 
-        The dashboard gives you an easy way to keep track of what you're watching, see which streaming service each show is 
-        on, and quickly check your progress. Instead of having to remember what you're watching on different platforms, MultiWatch 
-        brings everything together into one organized dashboard, making it easier to keep up with all your shows.
-    </p>
- 
-    <img class="banner" src="images/Multiwatch_Streaming_Hub_Banners.png" alt="product image" width="1000">
- 
-    <!-- 
-      add show controls will go here later 
-    -->
-    <h2>Add a Show</h2>
-    <!-- novalidate lets add-show-form.js show its own error messages -->
-    <form id="add-show-form" action="#" method="get" novalidate>
- 
-        <!-- Text input -->
-        <label for="show-title">Show Title:</label>
-        <input type="text" id="show-title" name="show-title" maxlength="50" required>
-        <!-- Filled in by add-show-form.js -->
-        <p id="title-message" aria-live="polite"></p>
- 
-        <!-- Dropdown for picking which streaming service the show is on -->
-        <label for="service">Streaming Service:</label>
-        <select id="service" name="service">
-            <option value="netflix">Netflix</option>
-            <option value="hulu">Hulu</option>
-            <option value="hbomax">HBO Max</option>
-            <option value="other">Other</option>
-        </select>
-        <br>
-        <br>
- 
-        <input type="submit" value="Add Show">
-        <p id="form-message" aria-live="polite"></p>
- 
-    </form>
- 
-    <!-- 
-      * Shows added in the form above appear here (add-show-form.js)
-      * Table borders and padding are styled in css/styles.css (.shows-table)
-    -->
-    <h2>My Shows</h2>
-    <!-- Changing this dropdown runs show-filter.js -->
-    <label for="service-filter">Show only:</label>
-    <select id="service-filter" name="service-filter">
-        <option value="All">All Services</option>
-        <option value="Netflix">Netflix</option>
-        <option value="Hulu">Hulu</option>
-        <option value="HBO Max">HBO Max</option>
-        <option value="Other">Other</option>
-    </select>
-    <p id="filter-message" aria-live="polite"></p>
-    <table class="shows-table">
-        <thead>
-            <tr>
-                <th>Show Title</th>
-                <th>Streaming Service</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>Stranger Things</td>
-                <td>Netflix</td>
-            </tr>
-            <tr>
-                <td>The Bear</td>
-                <td>Hulu</td>
-            </tr>
-            <tr>
-                <td>House of the Dragon</td>
-                <td>HBO Max</td>
-            </tr>
-        </tbody>
-    </table>
 
-    <!--
-      Watch Progress Tracker
-      User enters a show and episode counts. watch-progress.js calculates the percent finished.
-    -->
-    <h2>Watch Progress Tracker</h2>
-    <p>
-        Enter a show you are watching, how many episodes you have finished, and how many episodes
-        the show has. MultiWatch will tell you what percent of the show you have completed.
-    </p>
 
-    <div class="tool-box">
-        <label for="progress-show">Show Name:</label>
-        <br>
-        <input type="text" id="progress-show" name="progress-show" maxlength="50">
-        <br>
-        <br>
+    <!-- Main content box holds everything below the header -->
+    <div class="content">
 
-        <label for="episodes-watched">Episodes Watched:</label>
-        <br>
-        <input type="number" id="episodes-watched" name="episodes-watched" min="0">
-        <br>
-        <br>
+        <!-- Intro -->
+        <p class="lede">Everything you're watching, in one place. Pick a show to jump straight to it on its streaming service.</p>
 
-        <label for="total-episodes">Total Episodes:</label>
-        <br>
-        <input type="number" id="total-episodes" name="total-episodes" min="1">
-        <br>
-        <br>
+        <hr>
 
-        <button type="button" id="check-progress">Check Progress</button>
-
-        <!-- Filled in by watch-progress.js -->
-        <div id="progress-bar-wrap" style="display: none; background-color: #d9d9e6; height: 22px; width: 100%; margin-top: 16px;">
-            <div id="progress-bar" style="background-color: #2e2a7a; height: 22px; width: 0;"></div>
+        <!-- Quick links to each service's home page -->
+        <h2>Jump to a Service</h2>
+        <div class="launch" id="launch">
+            <a class="s-netflix" href="https://www.netflix.com" target="_blank" rel="noopener">Netflix &#8599;</a>
+            <a class="s-hulu" href="https://www.hulu.com" target="_blank" rel="noopener">Hulu &#8599;</a>
+            <a class="s-disney" href="https://www.disneyplus.com" target="_blank" rel="noopener">Disney+ &#8599;</a>
+            <a class="s-max" href="https://www.max.com" target="_blank" rel="noopener">Max &#8599;</a>
+            <a class="s-prime" href="https://www.primevideo.com" target="_blank" rel="noopener">Prime Video &#8599;</a>
+            <a class="s-apple" href="https://tv.apple.com" target="_blank" rel="noopener">Apple TV+ &#8599;</a>
+            <a class="s-youtube" href="https://www.youtube.com" target="_blank" rel="noopener">YouTube &#8599;</a>
         </div>
-        <p id="progress-message" style="color: #333344;"></p>
-    </div>
 
-    <!--
-      Watch decision
-      Three yes-or-no questions. watch-decision.js follows the decision tree.
-    -->
-    <h2>Update Watch Progress</h2>
-    <p>
-        Pick a show and answer the three questions. MultiWatch will decide whether to add the show,
-        keep the current progress, move to the next episode, or mark the show as completed.
-    </p>
+        <hr>
 
-    <div class="tool-box">
-        <label for="decision-show">Show Name:</label>
-        <br>
-        <input type="text" id="decision-show" name="decision-show" maxlength="50">
-        <br>
-        <br>
+        <!-- Watchlist -->
+        <h2>Currently Watching</h2>
 
-        <label for="already-tracked">Is the show already being tracked?</label>
-        <br>
-        <select id="already-tracked" name="already-tracked">
-            <option value="yes">Yes</option>
-            <option value="no">No</option>
-        </select>
-        <br>
-        <br>
+        <!-- Clicking a button runs show-filter.js.
+             The button text must match the service tag text in the table. -->
+        <div class="filters" id="filters" role="group" aria-label="Filter by service">
+            <button type="button" aria-pressed="true">All</button>
+            <button type="button" aria-pressed="false">Netflix</button>
+            <button type="button" aria-pressed="false">Hulu</button>
+            <button type="button" aria-pressed="false">Disney+</button>
+            <button type="button" aria-pressed="false">Max</button>
+            <button type="button" aria-pressed="false">Prime Video</button>
+            <button type="button" aria-pressed="false">Apple TV+</button>
+            <button type="button" aria-pressed="false">YouTube</button>
+        </div>
+        <!-- Filled in by show-filter.js -->
+        <p id="filter-message" aria-live="polite"></p>
 
-        <label for="new-episode">Has a new episode been marked as watched?</label>
-        <br>
-        <select id="new-episode" name="new-episode">
-            <option value="yes">Yes</option>
-            <option value="no">No</option>
-        </select>
-        <br>
-        <br>
+        <!--
+          * Each row stores its service, season, and episode counts in data- attributes.
+            watch-progress.js reads them to draw the progress bar.
+          * The +1 episode and Remove buttons are handled by watch-decision.js.
+          * New rows are added by add-show-form.js.
+        -->
+        <div class="table-wrap">
+            <table class="shows-table">
+                <thead>
+                    <tr><th>Show</th><th>Service</th><th>Progress</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="rows">
+                    <tr data-service="hulu" data-season="3" data-watched="4" data-total="10">
+                        <td><span class="title">The Bear</span></td>
+                        <td><span class="chip s-hulu">Hulu</span></td>
+                        <td>
+                            <span class="progress-text">Season 3: 4 of 10 episodes (40%)</span>
+                            <div class="progress-bar-wrap"><div class="progress-bar" style="width: 40%;"></div></div>
+                        </td>
+                        <td>
+                            <div class="actions">
+                                <a class="btn primary sm" href="https://www.hulu.com/search?q=The%20Bear" target="_blank" rel="noopener">Watch on Hulu &#8599;</a>
+                                <button type="button" class="btn sm episode-button" aria-label="Add one episode to The Bear">+1 episode</button>
+                                <button type="button" class="btn sm remove-button" aria-label="Remove The Bear">Remove</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr data-service="disney" data-season="1" data-watched="9" data-total="12">
+                        <td><span class="title">Andor</span></td>
+                        <td><span class="chip s-disney">Disney+</span></td>
+                        <td>
+                            <span class="progress-text">Season 1: 9 of 12 episodes (75%)</span>
+                            <div class="progress-bar-wrap"><div class="progress-bar" style="width: 75%;"></div></div>
+                        </td>
+                        <td>
+                            <div class="actions">
+                                <a class="btn primary sm" href="https://www.disneyplus.com/search?q=Andor" target="_blank" rel="noopener">Watch on Disney+ &#8599;</a>
+                                <button type="button" class="btn sm episode-button" aria-label="Add one episode to Andor">+1 episode</button>
+                                <button type="button" class="btn sm remove-button" aria-label="Remove Andor">Remove</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr data-service="netflix" data-season="4" data-watched="2" data-total="9">
+                        <td><span class="title">Stranger Things</span></td>
+                        <td><span class="chip s-netflix">Netflix</span></td>
+                        <td>
+                            <span class="progress-text">Season 4: 2 of 9 episodes (22%)</span>
+                            <div class="progress-bar-wrap"><div class="progress-bar" style="width: 22%;"></div></div>
+                        </td>
+                        <td>
+                            <div class="actions">
+                                <a class="btn primary sm" href="https://www.netflix.com/search?q=Stranger%20Things" target="_blank" rel="noopener">Watch on Netflix &#8599;</a>
+                                <button type="button" class="btn sm episode-button" aria-label="Add one episode to Stranger Things">+1 episode</button>
+                                <button type="button" class="btn sm remove-button" aria-label="Remove Stranger Things">Remove</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <!-- Shown by show-filter.js when every show has been removed -->
+            <p class="empty" id="empty" hidden>No shows here yet. Add one below.</p>
+        </div>
+        <!-- Filled in by watch-decision.js -->
+        <p id="decision-message" aria-live="polite"></p>
 
-        <label for="more-episodes">Are there more episodes available?</label>
-        <br>
-        <select id="more-episodes" name="more-episodes">
-            <option value="yes">Yes</option>
-            <option value="no">No</option>
-        </select>
-        <br>
-        <br>
+        <hr>
 
-        <button type="button" id="check-decision">Update Progress</button>
-        <p id="decision-message" style="color: #333344;"></p>
-    </div>
+        <!-- Add a show -->
+        <h2>Add a Show</h2>
+        <!-- novalidate lets add-show-form.js show its own error messages -->
+        <form id="add-show-form" action="#" method="get" novalidate>
+            <fieldset>
+                <legend>Show details</legend>
+                <div class="form-grid">
+                    <div>
+                        <label for="show-title">Title
+                            <input type="text" id="show-title" name="show-title" maxlength="50" required>
+                        </label>
+                        <!-- Filled in by add-show-form.js -->
+                        <p id="title-message" aria-live="polite"></p>
+                    </div>
+                    <label for="service">Streaming service
+                        <select id="service" name="service">
+                            <option value="netflix">Netflix</option>
+                            <option value="hulu">Hulu</option>
+                            <option value="disney">Disney+</option>
+                            <option value="max">Max</option>
+                            <option value="prime">Prime Video</option>
+                            <option value="apple">Apple TV+</option>
+                            <option value="youtube">YouTube</option>
+                        </select>
+                    </label>
+                    <label for="show-season">Season
+                        <input type="number" id="show-season" name="show-season" min="1" value="1">
+                    </label>
+                    <label for="episodes-watched">Episodes watched
+                        <input type="number" id="episodes-watched" name="episodes-watched" min="0" value="0">
+                    </label>
+                    <label for="total-episodes">Episodes in the season
+                        <input type="number" id="total-episodes" name="total-episodes" min="1">
+                    </label>
+                    <label for="show-link">Link to the show <span class="hint">(optional)</span>
+                        <input type="url" id="show-link" name="show-link" placeholder="https://...">
+                    </label>
+                </div>
+                <p class="hint">No link? We'll open a search for the title on that service instead.</p>
+                <button type="submit" class="btn primary">Add to my list</button>
+                <!-- Filled in by add-show-form.js -->
+                <p id="form-message" aria-live="polite"></p>
+            </fieldset>
+        </form>
 
+    </div> <!-- end content -->
+
+    <!-- Order matters: the later files use functions from the earlier ones -->
     <script src="js/watch-progress.js"></script>
     <script src="js/watch-decision.js"></script>
     <script src="js/show-filter.js"></script>
     <script src="js/add-show-form.js"></script>
- 
+    <script src="js/save-shows.js"></script>
+
 </body>
- 
+
 </html>

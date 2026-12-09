@@ -4,10 +4,17 @@ Name: Ethan Moreta
 
 A. Describe Your Event
 
-I plan to add a filter to the My Shows table on the MultiWatch Dashboard. The element the user will interact with is a dropdown menu that lists each streaming service. When the user picks a different option, a change event fires and triggers a function called onServiceChange(). The function goes through each row in the table and compares its streaming service to the one the user picked. Rows that match stay visible and all other rows are hidden. If the user picks "All Services," every row is shown. A message then displays how many shows are visible, or tells the user to try another service if no shows were found.
+I plan to add a filter to the My Shows table on the MultiWatch Dashboard. The elements the user will interact with are a row of filter buttons, one for each streaming service plus an "All" button. When the user clicks a button, a click event fires and triggers a function called onFilterClick(). It marks that button as selected and calls onServiceChange(). The function goes through each row in the table and compares its streaming service to the one the user picked. Rows that match stay visible and all other rows are hidden. If the user picks "All," every row is shown. A message then displays how many shows are visible, or tells the user to try another service if no shows were found. If every show has been removed, a "No shows here yet" message is shown instead.
+
+Update: The first version used a dropdown menu and the change event. When the dashboard was redesigned, the dropdown was replaced with filter buttons, so the script now uses the click event. The filtering steps inside onServiceChange() stayed the same.
+
+Other events on the Dashboard:
+- focus, blur, and submit on the Add a Show form (add-show-form.js)
+- click on the +1 episode and Remove buttons in the table (watch-decision.js). One click listener on the table handles every row, including rows added later by the form.
 
 
 B. Event Handling Flowchart
 
 The color version of this flowchart is in moreta_events_flowchart.png.
+(Note: the flowchart image still shows the original dropdown. The steps are the same, except the user now clicks a filter button instead of picking from a dropdown.)
 
