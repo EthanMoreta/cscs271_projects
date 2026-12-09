@@ -10,7 +10,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Discovery Page</title>
+    <title>MultiWatch - Discover Shows</title>
     <!-- Link to the shared external stylesheet -->
     <link href="css/styles.css" type="text/css" rel="stylesheet">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -38,29 +38,34 @@
  
     <img id="logo" src="images/brand_logo.png" alt="logo image" width="300">
  
-    <!-- Simple filter checklist -->
-    <!-- Since this is the dsicovery page I want to add a filter so you can disccover the types of show you want-->
-    <h2>Filter Options</h2>
-    <form class="form">
-        <fieldset>
-            <legend>Type of Movie/Show</legend>
-            <label><input type="checkbox" name="genre" value="comedy"> Comedy</label><br>
-            <label><input type="checkbox" name="genre" value="romance"> Romance</label><br>
-            <label><input type="checkbox" name="genre" value="action"> Action</label><br>
-            <label><input type="checkbox" name="genre" value="drama"> Drama</label><br>
-            <label><input type="checkbox" name="genre" value="horror"> Horror</label>
-        </fieldset>
+    <!-- Main content box holds everything below the header -->
+    <div class="content">
+
+        <!-- Simple filter checklist -->
+        <!-- Since this is the dsicovery page I want to add a filter so you can disccover the types of show you want-->
+        <h2>Filter Options</h2>
+        <form class="form">
+            <fieldset>
+                <legend>Type of Movie/Show</legend>
+                <label><input type="checkbox" name="genre" value="comedy"> Comedy</label><br>
+                <label><input type="checkbox" name="genre" value="romance"> Romance</label><br>
+                <label><input type="checkbox" name="genre" value="action"> Action</label><br>
+                <label><input type="checkbox" name="genre" value="drama"> Drama</label><br>
+                <label><input type="checkbox" name="genre" value="horror"> Horror</label>
+            </fieldset>
  
-        <fieldset>
-            <legend>Streaming Service</legend>
-            <label><input type="checkbox" name="service" value="netflix"> Netflix</label><br>
-            <label><input type="checkbox" name="service" value="hulu"> Hulu</label><br>
-            <label><input type="checkbox" name="service" value="disneyplus"> Disney+</label><br>
-            <label><input type="checkbox" name="service" value="amazonprime"> Amazon Prime</label><br>
-            <label><input type="checkbox" name="service" value="appletv"> Apple TV+</label>
-        </fieldset>
-        <button type="submit">Filter</button>
-    </form>
+            <fieldset>
+                <legend>Streaming Service</legend>
+                <label><input type="checkbox" name="service" value="netflix"> Netflix</label><br>
+                <label><input type="checkbox" name="service" value="hulu"> Hulu</label><br>
+                <label><input type="checkbox" name="service" value="disneyplus"> Disney+</label><br>
+                <label><input type="checkbox" name="service" value="amazonprime"> Amazon Prime</label><br>
+                <label><input type="checkbox" name="service" value="appletv"> Apple TV+</label>
+            </fieldset>
+            <button type="submit">Filter</button>
+        </form>
+
+    </div> <!-- end content -->
  
 </body>
  

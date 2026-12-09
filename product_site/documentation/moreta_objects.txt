@@ -1,0 +1,24 @@
+MultiWatch - Designing Your Objects
+Name: Ethan Moreta
+
+
+A. Describe Your Objects
+
+The object I am using on MultiWatch is a Show. A Show object represents one TV show that a user is watching and tracking on their Dashboard. Since the whole point of MultiWatch is keeping every show from every streaming service in one list, each row in the My Shows table is one Show object. To represent a show, the object needs to store its title, the streaming service it is on (service), the season the user is watching (season), how many episodes of that season they have watched (watched), how many episodes are in the season (total), and an optional link to the show (link). Every Show has these same properties, but each one has different values, like The Bear on Hulu in season 3 or Andor on Disney+ in season 1. The object also has methods that use this data to do the things users do on the site. getServiceName() returns the service's display name for the colored tag in the table. getWatchLink() returns the link for the "Watch on..." button, and if the user did not give a link it builds a search link for the title on that service. getProgress() calculates the percent of the season watched, and getProgressText() turns that into the text shown in the table, like "Season 3: 4 of 10 episodes (40%)". isCompleted() checks whether every episode has been watched. watchNextEpisode() is used when the user clicks "+1 episode" and adds one to the watched property. These methods match the main actions on the Dashboard: seeing where you left off, jumping to the show on its service, and updating your progress.
+
+
+B. Object Model Diagram
+
+The diagram is in moreta_objects_diagram.jpg. Both objects have the same
+properties and methods, but the property values are different.
+
+
+C. Where the Object Is Used in the Code
+
+- js/show.js defines the Show class with a constructor (using the this keyword) and the six methods above.
+  It creates three Show objects (The Bear, Andor, and Stranger Things) as the sample shows.
+- js/add-show-form.js creates a new Show object with "new Show(...)" when the user submits the Add a Show form.
+  addShowRow(show) reads the object's properties and calls its methods to build the row in the table.
+- js/watch-decision.js calls watchNextEpisode() and isCompleted() when the user clicks "+1 episode".
+- js/watch-progress.js calls getProgressText() and getProgress() to update the progress text and bar.
+- js/save-shows.js saves the list of Show objects in the browser and turns the saved data back into Show objects when the page opens.

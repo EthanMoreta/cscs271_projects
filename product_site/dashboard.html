@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <!--
   Name: Ethan Moreta
+  Date: 10/04/26
   Description: MultiWatch dashboard. One watchlist across all streaming
   services. Every show links straight to the service it is on.
 
   JavaScript used on this page (loaded at the bottom):
     - watch-progress.js  : progress bar for each show + episode count checks
+    - show.js            : the Show object (class) - every show is a Show object
     - watch-decision.js  : +1 episode and Remove buttons (decision tree)
     - show-filter.js     : filter buttons above the table
     - add-show-form.js   : Add a Show form (focus, blur, and submit events)
@@ -80,62 +82,17 @@
         <p id="filter-message" aria-live="polite"></p>
 
         <!--
-          * Each row stores its service, season, and episode counts in data- attributes.
-            watch-progress.js reads them to draw the progress bar.
+          * Each row in the table is built from one Show object (show.js).
           * The +1 episode and Remove buttons are handled by watch-decision.js.
-          * New rows are added by add-show-form.js.
+          * New shows are added by add-show-form.js and saved by save-shows.js.
         -->
         <div class="table-wrap">
             <table class="shows-table">
                 <thead>
                     <tr><th>Show</th><th>Service</th><th>Progress</th><th>Actions</th></tr>
                 </thead>
+                <!-- Rows are created by JavaScript, one for each Show object (show.js) -->
                 <tbody id="rows">
-                    <tr data-service="hulu" data-season="3" data-watched="4" data-total="10">
-                        <td><span class="title">The Bear</span></td>
-                        <td><span class="chip s-hulu">Hulu</span></td>
-                        <td>
-                            <span class="progress-text">Season 3: 4 of 10 episodes (40%)</span>
-                            <div class="progress-bar-wrap"><div class="progress-bar" style="width: 40%;"></div></div>
-                        </td>
-                        <td>
-                            <div class="actions">
-                                <a class="btn primary sm" href="https://www.hulu.com/search?q=The%20Bear" target="_blank" rel="noopener">Watch on Hulu &#8599;</a>
-                                <button type="button" class="btn sm episode-button" aria-label="Add one episode to The Bear">+1 episode</button>
-                                <button type="button" class="btn sm remove-button" aria-label="Remove The Bear">Remove</button>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr data-service="disney" data-season="1" data-watched="9" data-total="12">
-                        <td><span class="title">Andor</span></td>
-                        <td><span class="chip s-disney">Disney+</span></td>
-                        <td>
-                            <span class="progress-text">Season 1: 9 of 12 episodes (75%)</span>
-                            <div class="progress-bar-wrap"><div class="progress-bar" style="width: 75%;"></div></div>
-                        </td>
-                        <td>
-                            <div class="actions">
-                                <a class="btn primary sm" href="https://www.disneyplus.com/search?q=Andor" target="_blank" rel="noopener">Watch on Disney+ &#8599;</a>
-                                <button type="button" class="btn sm episode-button" aria-label="Add one episode to Andor">+1 episode</button>
-                                <button type="button" class="btn sm remove-button" aria-label="Remove Andor">Remove</button>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr data-service="netflix" data-season="4" data-watched="2" data-total="9">
-                        <td><span class="title">Stranger Things</span></td>
-                        <td><span class="chip s-netflix">Netflix</span></td>
-                        <td>
-                            <span class="progress-text">Season 4: 2 of 9 episodes (22%)</span>
-                            <div class="progress-bar-wrap"><div class="progress-bar" style="width: 22%;"></div></div>
-                        </td>
-                        <td>
-                            <div class="actions">
-                                <a class="btn primary sm" href="https://www.netflix.com/search?q=Stranger%20Things" target="_blank" rel="noopener">Watch on Netflix &#8599;</a>
-                                <button type="button" class="btn sm episode-button" aria-label="Add one episode to Stranger Things">+1 episode</button>
-                                <button type="button" class="btn sm remove-button" aria-label="Remove Stranger Things">Remove</button>
-                            </div>
-                        </td>
-                    </tr>
                 </tbody>
             </table>
             <!-- Shown by show-filter.js when every show has been removed -->
@@ -195,6 +152,7 @@
 
     <!-- Order matters: the later files use functions from the earlier ones -->
     <script src="js/watch-progress.js"></script>
+    <script src="js/show.js"></script>
     <script src="js/watch-decision.js"></script>
     <script src="js/show-filter.js"></script>
     <script src="js/add-show-form.js"></script>

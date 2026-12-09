@@ -8,23 +8,19 @@ Updated: the decision tree now runs from the buttons in the My Shows table.
   - Decision Node 1 (already tracked?) is checked by the Add a Show form (add-show-form.js)
   - Clicking "+1 episode" answers Node 2 with "yes" and checks Node 3 (more episodes left?)
   - The "Remove" button takes a show off the Dashboard
+Each row in the table matches one Show object in the myShows list (show.js).
 */
 
 // Select the table body and the message under the table
 var showsTableBody = document.querySelector(".shows-table tbody");
 var decisionMessage = document.getElementById("decision-message");
 
-// Checks whether a show is already in the table.
+// Checks whether a show is already on the Dashboard.
 // Parameter: showName - the name to look for.
 // Returns true if the show is already being tracked, otherwise false.
 function isAlreadyTracked(showName) {
-    var rows = showsTableBody.rows;
-
-    for (var i = 0; i < rows.length; i++) {
-        // The first cell in each row holds the show title
-        var rowTitle = rows[i].cells[0].textContent.trim();
-
-        if (rowTitle.toLowerCase() === showName.trim().toLowerCase()) {
+    for (var i = 0; i < myShows.length; i++) {
+        if (myShows[i].title.toLowerCase() === showName.trim().toLowerCase()) {
             return true;
         }
     }
@@ -57,25 +53,26 @@ function getDecisionMessage(showName, alreadyTracked, newEpisode, moreEpisodes) 
 // Runs when "+1 episode" is clicked. Moves the show forward one episode.
 // Parameter: row - the table row of the show.
 function markNewEpisode(row) {
-    var showName = row.cells[0].textContent.trim();
-    var episodesWatched = Number(row.dataset.watched);
-    var totalEpisodes = Number(row.dataset.total);
+    // The row's position in the table is the show's position in myShows
+    var show = myShows[row.sectionRowIndex];
 
-    // Decision Node 3: will there still be episodes left after this one?
-    var moreEpisodes = "no";
-    if (episodesWatched + 1 < totalEpisodes) {
-        moreEpisodes = "yes";
+    // Update the Show object (show.js)
+    show.watchNextEpisode();
+
+    // Decision Node 3: are there still episodes left after this one?
+    var moreEpisodes = "yes";
+    if (show.isCompleted()) {
+        moreEpisodes = "no";
     }
 
     // The show is in the table (Node 1 = yes) and a new episode was marked (Node 2 = yes)
-    var message = getDecisionMessage(showName, "yes", "yes", moreEpisodes);
+    var message = getDecisionMessage(show.title, "yes", "yes", moreEpisodes);
 
-    // Save the new episode count and redraw the progress bar (watch-progress.js)
-    row.dataset.watched = episodesWatched + 1;
-    showProgress(row);
+    // Redraw the progress bar (watch-progress.js)
+    showProgress(row, show);
 
     // No episodes left: mark the show as completed so the button can't go past the end
-    if (moreEpisodes === "no") {
+    if (show.isCompleted()) {
         row.classList.add("completed");
         row.querySelector(".episode-button").disabled = true;
     }
@@ -90,7 +87,11 @@ function markNewEpisode(row) {
 // Runs when "Remove" is clicked. Takes the show off the Dashboard.
 // Parameter: row - the table row of the show.
 function removeShow(row) {
-    var showName = row.cells[0].textContent.trim();
+    var index = row.sectionRowIndex;
+    var showName = myShows[index].title;
+
+    // Remove the Show object from the list and its row from the table
+    myShows.splice(index, 1);
     row.remove();
 
     decisionMessage.className = "hint-message";

@@ -8,6 +8,7 @@ Each show in the table gets a progress bar showing what percent of the season is
 Updated: the tracker now lives inside the table instead of its own box.
   - getEpisodeValidationMessage() checks the episode counts in the Add a Show form (add-show-form.js)
   - showProgress() replaces checkProgress() and fills in the progress bar for one table row
+  - calculateProgress() is also used by the Show object's getProgress() method (show.js)
 */
 
 // Checks whether the episode counts entered by the user are valid.
@@ -47,28 +48,12 @@ function calculateProgress(episodesWatched, totalEpisodes) {
 }
 
 // Updates the progress text and progress bar for one show in the table.
-// Parameter: row - the table row (<tr>) of the show.
-// The row stores its numbers in data-season, data-watched, and data-total.
-function showProgress(row) {
+// Parameters: row - the table row (<tr>) of the show, and show - its Show object (show.js).
+function showProgress(row, show) {
 
-    // Get the episode counts saved on the row
-    var season = row.dataset.season;
-    var episodesWatched = Number(row.dataset.watched);
-    var totalEpisodes = Number(row.dataset.total);
-
-    var progressText = row.querySelector(".progress-text");
-    var progressBar = row.querySelector(".progress-bar");
-
-    // Calculate the percentage of the season completed
-    var progress = calculateProgress(episodesWatched, totalEpisodes);
-
-    // Display the progress result
-    if (episodesWatched === totalEpisodes) {
-        progressText.textContent = "Season " + season + ": Completed (" + episodesWatched + " of " + totalEpisodes + " episodes)";
-    } else {
-        progressText.textContent = "Season " + season + ": " + episodesWatched + " of " + totalEpisodes + " episodes (" + progress + "%)";
-    }
+    // The Show object's methods give the text and the percentage
+    row.querySelector(".progress-text").textContent = show.getProgressText();
 
     // Fill the bar to match the percentage
-    progressBar.style.width = progress + "%";
+    row.querySelector(".progress-bar").style.width = show.getProgress() + "%";
 }

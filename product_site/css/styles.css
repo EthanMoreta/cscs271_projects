@@ -40,7 +40,7 @@ body.page-discover {
     justify-content: center;
     flex-wrap: wrap;                /* lets the title drop to its own row */
     position: relative;             /* lets the logo be pinned to the top-left corner */
-    overflow: hidden;               /* contains the floated logo and links */
+    overflow: hidden;
     background-color: #000e36;
     padding: 10px 16px 22px 16px;   /* extra bottom space so the bar extends past the buttons */
     margin: -16px -16px 20px -16px; /* cancels the body padding so the bar touches the edges */
@@ -136,9 +136,8 @@ h2 {
     color: #ffffff;
 }
 
-/* Center the section headings on the main and dashboard pages */
-body.page-main .content h2,
-body.page-dashboard .content h2 {
+/* Center the section headings inside the content box */
+.content h2 {
     text-align: center;
 }
 
@@ -193,17 +192,6 @@ img {
     display: block;
     margin: 20px auto;
     border: 3px solid #2e2a7a;
-}
-
-/* Floating image helpers so text wraps around images */
-.img-left {
-    float: left;
-    margin: 0 15px 15px 0;
-}
-
-.img-right {
-    float: right;
-    margin: 0 0 15px 15px;
 }
 
 /* Keeps the video from running off small screens */
@@ -265,19 +253,6 @@ legend {
     font-weight: bold;
 }
 
-
-/* White boxes for the dashboard tools */
-.tool-box {
-    background-color: #ffffff;
-    padding: 16px;
-    margin: 10px 0 24px 0;
-    max-width: 520px;
-}
-
-/* Dark labels so they are readable on the white boxes */
-.tool-box label {
-    color: #333344;
-}
 
 /* Feedback messages set by JavaScript.
    min-height saves space so the page does not jump when text appears. */
